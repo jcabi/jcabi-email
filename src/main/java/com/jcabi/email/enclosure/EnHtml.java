@@ -68,7 +68,7 @@ public final class EnHtml implements Enclosure {
         }
         final MimeBodyPart mime = new MimeBodyPart();
         final String ctype = String.format(
-            "text/html;charset=\"%s\"",
+            "text/html;charset=%s",
             MimeUtility.quote(
                 this.charset,
                 "()<>@,;:\\\"\t []/?="
