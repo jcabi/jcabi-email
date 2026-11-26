@@ -52,14 +52,15 @@ final class EnHtmlTest {
 
     /**
      * A charset alias containing MIME specials survives header parsing.
+     *
      * @throws Exception If the part cannot be created or parsed
      */
     @Test
     void quotesCharsetWithColonOnce() throws Exception {
         final String alias = "ISO_8859-1:1987";
-        final MimeBodyPart part = new EnHtml("<p>text</p>", alias).part();
         MatcherAssert.assertThat(
-            new ContentType(part.getContentType()).getParameter("charset"),
+            new ContentType(new EnHtml("<p>text</p>", alias).part().getContentType())
+                .getParameter("charset"),
             Matchers.equalTo(alias)
         );
     }

@@ -71,10 +71,12 @@ public final class EnHtml implements Enclosure {
             this.charset,
             "()<>@,;:\\\"\t []/?="
         );
-        final String ctype = String.format(
-            "text/html;charset=%s",
-            quoted.startsWith("\"") ? quoted : String.format("\"%s\"", quoted)
-        );
+        final String ctype;
+        if (quoted.startsWith("\"")) {
+            ctype = String.format("text/html;charset=%s", quoted);
+        } else {
+            ctype = String.format("text/html;charset=\"%s\"", quoted);
+        }
         mime.setContent(this.text, ctype);
         mime.addHeader("Content-Type", ctype);
         return mime;
