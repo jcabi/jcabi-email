@@ -13,6 +13,7 @@ import com.jcabi.email.stamp.StSender;
 import com.jcabi.email.stamp.StSubject;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.Arrays;
@@ -309,6 +310,12 @@ final class EnvelopeTest {
                 .with(new EnHtml(EnvelopeTest.HTML))
                 .with(new EnBinary(file, EnvelopeTest.NOTES, "text/plain"))
                 .unwrap().getContent();
+            final String notes;
+            try (InputStream stream = mixed.getBodyPart(1).getInputStream()) {
+                notes = new String(
+                    stream.readAllBytes(), StandardCharsets.UTF_8
+                );
+            }
             MatcherAssert.assertThat(
                 Arrays.asList(
                     MimeMultipart.class.cast(
@@ -316,10 +323,7 @@ final class EnvelopeTest {
                     ).getContentType(),
                     mixed.getBodyPart(1).getFileName(),
                     mixed.getBodyPart(1).getDisposition(),
-                    new String(
-                        mixed.getBodyPart(1).getInputStream().readAllBytes(),
-                        StandardCharsets.UTF_8
-                    )
+                    notes
                 ),
                 Matchers.contains(
                     Matchers.startsWith(EnvelopeTest.ALT),
