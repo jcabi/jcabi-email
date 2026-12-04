@@ -7,6 +7,7 @@ package com.jcabi.email.enclosure;
 import java.io.ByteArrayOutputStream;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
+import javax.mail.internet.ContentType;
 import javax.mail.internet.MimeBodyPart;
 import org.hamcrest.MatcherAssert;
 import org.hamcrest.Matchers;
@@ -46,6 +47,21 @@ final class EnHtmlTest {
         MatcherAssert.assertThat(
             new String(bytes.toByteArray(), StandardCharsets.UTF_8),
             Matchers.not(Matchers.containsString(substring))
+        );
+    }
+
+    /**
+     * A charset alias containing MIME specials survives header parsing.
+     *
+     * @throws Exception If the part cannot be created or parsed
+     */
+    @Test
+    void quotesCharsetWithColonOnce() throws Exception {
+        final String alias = "ISO_8859-1:1987";
+        MatcherAssert.assertThat(
+            new ContentType(new EnHtml("<p>text</p>", alias).part().getContentType())
+                .getParameter("charset"),
+            Matchers.equalTo(alias)
         );
     }
 }
