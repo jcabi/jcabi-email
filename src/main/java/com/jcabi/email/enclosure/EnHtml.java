@@ -67,13 +67,16 @@ public final class EnHtml implements Enclosure {
             );
         }
         final MimeBodyPart mime = new MimeBodyPart();
-        final String ctype = String.format(
-            "text/html;charset=\"%s\"",
-            MimeUtility.quote(
-                this.charset,
-                "()<>@,;:\\\"\t []/?="
-            )
+        final String quoted = MimeUtility.quote(
+            this.charset,
+            "()<>@,;:\\\"\t []/?="
         );
+        final String ctype;
+        if (quoted.startsWith("\"")) {
+            ctype = String.format("text/html;charset=%s", quoted);
+        } else {
+            ctype = String.format("text/html;charset=\"%s\"", quoted);
+        }
         mime.setContent(this.text, ctype);
         mime.addHeader("Content-Type", ctype);
         return mime;
