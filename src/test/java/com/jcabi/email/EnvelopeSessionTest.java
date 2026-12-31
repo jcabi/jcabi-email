@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright (c) 2026 Yegor Bugayenko
+ * SPDX-FileCopyrightText: Copyright (c) 2014-2026 Yegor Bugayenko
  * SPDX-License-Identifier: MIT
  */
 package com.jcabi.email;
@@ -17,6 +17,7 @@ final class EnvelopeSessionTest {
 
     /**
      * Empty messages do not share a session.
+     *
      * @throws Exception If fails
      */
     @Test
@@ -30,6 +31,7 @@ final class EnvelopeSessionTest {
 
     /**
      * MIME envelopes do not share a session.
+     *
      * @throws Exception If fails
      */
     @Test
