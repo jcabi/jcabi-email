@@ -50,7 +50,7 @@ public interface Envelope {
         @Override
         public Message unwrap() {
             return new MimeMessage(
-                Session.getDefaultInstance(new Properties())
+                Session.getInstance(new Properties())
             );
         }
     };
